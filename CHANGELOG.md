@@ -2,6 +2,19 @@
 
 ## [Unreleased]
 
+### Added
+
+- `MAVEN_SETTINGS` and `MAVEN_REPO_FALLBACK`: a Keycloak build can run without the
+  Maven settings and the repository in `~/.m2`, so that `999.0.0-SNAPSHOT` artifacts
+  from a company repository or a fork never reach it. `config/maven-central-only.xml`
+  is a settings file for that.
+
+### Changed
+
+- The Maven that Keycloak's build starts by itself to check the dependencies of the
+  distribution uses the repository of the lab (`MAVEN_REPO`) as well. It used to read
+  and write `~/.m2/repository`.
+
 ## [0.1.0] - 2026-12-09
 
 First public release.

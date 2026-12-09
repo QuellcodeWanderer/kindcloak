@@ -34,6 +34,17 @@ your IDE sees the same `target/` directories. kindcloak adds two things:
   request you built last. `~/.m2/repository` is still read as a fallback, so
   dependencies you already have are not downloaded again.
 
+Keycloak's build starts Maven a second time by itself, for a check of the distribution's
+dependencies. That Maven gets the same repository and settings through the environment
+variable `MAVEN_ARGS`, unless one of the paths contains a space.
+
+The separation works in one direction only. Maven still reads `~/.m2/settings.xml` and
+the fallback repository, and where the lab's repository has no artifact of its own, a
+`999.0.0-SNAPSHOT` from there is used. A full build makes every module it needs itself,
+so this matters for `make kc-patch`, which builds single modules. `MAVEN_SETTINGS` and
+`MAVEN_REPO_FALLBACK` close that direction as well; see
+[Build without the Maven set-up of your machine](../how-to/build-keycloak-from-source.md#build-without-the-maven-set-up-of-your-machine).
+
 ### 2. Distribution → image
 
 `make kc-image` copies the archive into an empty build context together with

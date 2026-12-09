@@ -53,22 +53,44 @@ src_path() { (cd "$SRC" && pwd -P); }
 
 mvn_in_src() {
   need java
+  local fallback='' repo='' settings='' nested="${MAVEN_ARGS:-}"
   # Builds install Keycloak's 999.0.0-SNAPSHOT artifacts. Keep them in kindcloak's own
   # repository, so other projects on this machine never pick up a pull request's JARs;
-  # ~/.m2/repository serves as a read-only fallback (Maven 3.9+), which saves downloads.
+  # MAVEN_REPO_FALLBACK serves as a read-only fallback (Maven 3.9+), which saves downloads.
   if [ -n "$MAVEN_REPO" ]; then
-    if [ -d "$HOME/.m2/repository" ]; then
-      set -- "-Dmaven.repo.local.tail=$HOME/.m2/repository" "$@"
+    if [ -n "$MAVEN_REPO_FALLBACK" ]; then
+      fallback="$(abspath "$MAVEN_REPO_FALLBACK")"
+      if [ -d "$fallback" ]; then
+        set -- "-Dmaven.repo.local.tail=$fallback" "$@"
+        nested="$nested -Dmaven.repo.local.tail=$fallback"
+      fi
     fi
     # The default is a directory of the lab's state, so two labs never mix their builds.
     case "$MAVEN_REPO" in
-      .kindcloak/maven) set -- "-Dmaven.repo.local=$STATE/maven" "$@" ;;
-      *) set -- "-Dmaven.repo.local=$(abspath "$MAVEN_REPO")" "$@" ;;
+      .kindcloak/maven) repo="$STATE/maven" ;;
+      *) repo="$(abspath "$MAVEN_REPO")" ;;
     esac
+    set -- "-Dmaven.repo.local=$repo" "$@"
+    nested="$nested -Dmaven.repo.local=$repo"
   fi
+  # Maven reads ~/.m2/settings.xml by itself, and with it the repositories of other
+  # projects, which may publish Keycloak snapshots of their own.
+  if [ -n "$MAVEN_SETTINGS" ]; then
+    settings="$(abspath "$MAVEN_SETTINGS")"
+    [ -f "$settings" ] || die "MAVEN_SETTINGS: no file at $settings"
+    set -- -s "$settings" "$@"
+    nested="$nested -s $settings"
+  fi
+  # Keycloak's build starts a second Maven by itself (quarkus/dist/check-dev-dependencies.sh),
+  # which knows nothing of the arguments above. MAVEN_ARGS (Maven 3.9+) hands them on. Maven
+  # splits it at spaces, so a path with a space cannot go this way.
+  case "$fallback$repo$settings" in
+    *[[:space:]]*) nested="${MAVEN_ARGS:-}" ;;
+  esac
   # Some generated files (e.g. the admin client's openapi.json) contain
   # localised messages. Build in English so the source tree stays clean.
-  (cd "$SRC" && JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Duser.language=en -Duser.country=US" ./mvnw "$@")
+  (cd "$SRC" && MAVEN_ARGS="$nested" \
+    JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Duser.language=en -Duser.country=US" ./mvnw "$@")
 }
 
 # KEYCLOAK_IMAGE on the command line or in the environment selects an image to run; the
