@@ -1,0 +1,113 @@
+# Values of the kindcloak Keycloak chart.
+# Reference: docs/reference/chart-values.md
+# Scenarios and config/values.local.yaml layer on top of this file; the scripts then set
+# image.*, admin.*, database.builtin.image and what has a setting (replicas, command, ...).
+
+image:
+  # Full image reference. Empty = quay.io/keycloak/keycloak:<appVersion of the chart>.
+  ref: ""
+  pullPolicy: IfNotPresent
+  # Content id of a locally built image; a change forces a rollout.
+  id: ""
+
+replicas: 1
+
+# start | start-dev
+command: start
+
+admin:
+  username: admin
+  password: admin
+
+# Public URL, e.g. https://keycloak.example.test:8443. Empty = derive the URL
+# from each request (hostname-strict=false), which is what a lab usually wants.
+hostname: ""
+# xforwarded | forwarded - set when a reverse proxy sits in front of Keycloak.
+proxyHeaders: ""
+
+# Comma-separated, e.g. "preview,admin-fine-grained-authz:v2"
+features: ""
+featuresDisabled: ""
+logLevel: info
+
+# Extra arguments appended to the kc.sh command line.
+extraArgs: []
+# Like extraArgs, but reserved for the scripts (filled from KEYCLOAK_EXTRA_ARGS).
+userArgs: []
+# Extra environment variables as a map, so that several values files can add
+# to it: {KC_SPI_...: "value"}. A name the chart sets itself is replaced.
+env: {}
+# Extra environment variables in Kubernetes syntax (valueFrom etc.). An entry
+# replaces a variable of the same name from env and from the chart.
+extraEnv: []
+extraVolumes: []
+extraVolumeMounts: []
+
+debug:
+  # Expose JDWP on port 5005 (only useful with a single replica).
+  enabled: false
+  suspend: false
+
+https:
+  # Let Keycloak terminate TLS itself on port 8443.
+  enabled: false
+  # kubernetes.io/tls Secret with tls.crt and tls.key
+  secretName: ""
+  # none | request | required
+  clientAuth: ""
+  # Secret with ca.crt used to verify client certificates
+  truststoreSecretName: ""
+
+tracing:
+  enabled: false
+  endpoint: ""
+
+service:
+  type: NodePort
+  nodePorts:
+    http: 30080
+    https: 30444
+    management: 30900
+    debug: 30505
+
+ingress:
+  enabled: false
+  className: traefik
+  # Empty = match every host
+  host: ""
+  tlsSecretName: ""
+  annotations: {}
+
+metrics:
+  serviceMonitor:
+    enabled: false
+    interval: 15s
+    labels: {}
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 768Mi
+  limits:
+    memory: 2Gi
+
+# Spread replicas over nodes when there is more than one.
+antiAffinity: true
+
+database:
+  # builtin  - single PostgreSQL StatefulSet managed by this chart
+  # cnpg     - CloudNativePG cluster (the operator must be installed)
+  # external - any PostgreSQL reachable from the cluster
+  mode: builtin
+  name: keycloak
+  username: keycloak
+  password: keycloak
+  builtin:
+    image: postgres:17-alpine
+    storage: 1Gi
+  cnpg:
+    instances: 3
+    storage: 1Gi
+  external:
+    host: ""
+    port: 5432

@@ -1,0 +1,4 @@
+# provider-acceptance scenario: Keycloak configured like the provider's own
+# docker-compose / CI environment.
+command: start-dev
+features: "preview,admin-fine-grained-authz:v2"

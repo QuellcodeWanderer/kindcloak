@@ -1,0 +1,16 @@
+# mtls scenario: like tls, but Keycloak requires a client certificate on its direct TLS
+# port. Requests without one, or with one the lab CA did not sign, are rejected.
+
+# Edge TLS: Traefik terminates TLS and forwards plain HTTP with X-Forwarded-*.
+proxyHeaders: xforwarded
+ingress:
+  enabled: true
+  className: traefik
+  tlsSecretName: keycloak-tls
+
+# Direct TLS: Keycloak terminates TLS itself and requires a client certificate.
+https:
+  enabled: true
+  secretName: keycloak-tls
+  clientAuth: required
+  truststoreSecretName: keycloak-tls

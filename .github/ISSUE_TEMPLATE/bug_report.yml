@@ -1,0 +1,80 @@
+name: Bug report
+description: Something in the lab does not work as documented.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. This tracker is for problems with **kindcloak itself** –
+        its scripts, chart, scenarios and documentation.
+        Bugs and missing features in Keycloak or in the Terraform provider belong to their
+        own projects; use the lab to build a short reproduction for them.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The exact commands, starting from `make down` if possible.
+      render: shell
+      placeholder: |
+        make down
+        make up SCENARIOS="tls"
+        make smoke
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Linux
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Windows (WSL2)
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Container engine
+      placeholder: "Docker Desktop 4.x, Docker Engine 29.x, Colima …"
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `make doctor`
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: diagnose
+    attributes:
+      label: Output of `make info` and `make diagnose`
+      description: "`make info` prints the admin password: remove it, and any paths you do not want to share, before pasting."
+      render: text
+  - type: input
+    id: sources
+    attributes:
+      label: Keycloak and provider
+      description: Where Keycloak and the Terraform provider came from, if it matters for the problem.
+      placeholder: "Keycloak release 26.x / make kc-pr PR=12345 / make kc on main; provider release / PROVIDER=local"
+  - type: input
+    id: version
+    attributes:
+      label: kindcloak version
+      description: Tag or commit (`git describe --tags --always`).
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Local configuration
+      description: Content of `config/local.env` and `config/values.local.yaml`, if you have any. Remove secrets.
+      render: text

@@ -1,0 +1,51 @@
+name: Lint
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Only a newer push to the same pull request cancels a running run. A run for main is
+# never cancelled once it has started; one that still waits gives way to a newer one.
+concurrency:
+  group: lint-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_wrapper: false
+
+      # helm, kubectl and docker are part of the runner image. shellcheck and actionlint
+      # run from the container images pinned in config/defaults.env, not from whatever
+      # version the runner happens to ship.
+      - name: Static checks
+        env:
+          LINT_IN_CONTAINER: "1"
+        run: make lint STRICT=1
+
+  # The scripts promise to run with the bash that ships with macOS (3.2).
+  bash-3-2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Parse and exercise the scripts with bash 3.2
+        run: |
+          # 3.2.57 is the last release of bash 3.2 and the one macOS ships.
+          docker run --rm -v "$PWD:/repo" -w /repo bash:3.2.57 bash -c '
+            set -e
+            for f in scripts/*.sh scripts/lib/*.sh scenarios/*/*.sh; do bash -n "$f"; done
+            bash scripts/cluster.sh config >/dev/null
+            bash scripts/tf.sh env >/dev/null
+            echo "bash $(bash -c "echo \$BASH_VERSION") ok"
+          '

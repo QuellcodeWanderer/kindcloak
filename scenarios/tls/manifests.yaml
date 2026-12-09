@@ -1,0 +1,90 @@
+# A private CA for the lab and the certificates issued from it.
+# __NAMESPACE__ and __RELEASE__ are replaced by pre-deploy.sh.
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: kindcloak-selfsigned
+spec:
+  selfSigned: {}
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: kindcloak-ca
+  namespace: cert-manager
+spec:
+  isCA: true
+  commonName: kindcloak lab CA
+  secretName: kindcloak-ca
+  duration: 87600h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+  issuerRef:
+    name: kindcloak-selfsigned
+    kind: ClusterIssuer
+---
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: kindcloak-ca
+spec:
+  ca:
+    secretName: kindcloak-ca
+---
+# Server certificate: used by the ingress controller (edge TLS on HTTPS_PORT)
+# and by Keycloak itself (direct TLS with client certificates on MTLS_PORT).
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: keycloak-tls
+  namespace: __NAMESPACE__
+spec:
+  secretName: keycloak-tls
+  commonName: localhost
+  dnsNames:
+    - localhost
+    - __RELEASE__
+    - __RELEASE__.__NAMESPACE__
+    - __RELEASE__.__NAMESPACE__.svc
+    - __RELEASE__.__NAMESPACE__.svc.cluster.local
+  ipAddresses:
+    - 127.0.0.1
+  usages:
+    - server auth
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+  issuerRef:
+    name: kindcloak-ca
+    kind: ClusterIssuer
+---
+# Client certificate for mutual TLS tests.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: keycloak-client
+  namespace: __NAMESPACE__
+spec:
+  secretName: keycloak-client-tls
+  commonName: kindcloak-client
+  usages:
+    - client auth
+  privateKey:
+    algorithm: RSA
+    size: 2048
+  issuerRef:
+    name: kindcloak-ca
+    kind: ClusterIssuer
+---
+# Traefik picks a certificate by the server name of the request. A request to an
+# address (https://127.0.0.1:...) names none and would get a certificate of Traefik's
+# own; this makes the lab's certificate the default.
+apiVersion: traefik.io/v1alpha1
+kind: TLSStore
+metadata:
+  name: default
+  namespace: __NAMESPACE__
+spec:
+  defaultCertificate:
+    secretName: keycloak-tls

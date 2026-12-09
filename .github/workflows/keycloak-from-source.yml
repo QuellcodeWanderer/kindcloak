@@ -1,0 +1,90 @@
+name: Keycloak from source
+
+# Builds Keycloak's main branch and runs it in the lab. This does not test a change
+# to Keycloak; it notices when upstream changes break kindcloak's build path
+# (image build, deploy, bootstrap, Terraform). Too slow for every pull request.
+
+on:
+  pull_request:
+    # Everything the job runs: make cluster, kc, smoke and the tf-* targets.
+    paths:
+      - "Makefile"
+      - "scripts/cluster.sh"
+      - "scripts/image.sh"
+      - "scripts/keycloak.sh"
+      - "scripts/bootstrap.sh"
+      - "scripts/smoke.sh"
+      - "scripts/tf.sh"
+      - "scripts/lib/**"
+      - "charts/keycloak/**"
+      - "terraform/**"
+      - "config/defaults.env"
+      - ".github/workflows/keycloak-from-source.yml"
+  schedule:
+    # Weekly, half an hour after the end-to-end workflow.
+    - cron: "47 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Only a newer push to the same pull request cancels a running run. Scheduled and manual
+# runs are never cancelled once they have started; one that still waits gives way to a
+# newer one.
+concurrency:
+  group: keycloak-from-source-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build-and-run:
+    name: Keycloak main in the lab
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Free disk space for the Maven and pnpm downloads
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc
+          df -h /
+
+      - name: Check out Keycloak main next to the lab
+        run: git clone --depth 1 https://github.com/keycloak/keycloak.git ../keycloak
+
+      # No Maven cache: the cache key would have to come from files outside the
+      # workspace, and a weekly run can afford the full download.
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_wrapper: false
+
+      - name: Doctor
+        run: make doctor
+
+      # Not `make up`: that would deploy the released image first, and a snapshot build
+      # refuses to start on a database a release created.
+      - name: Create the cluster
+        run: make cluster
+
+      - name: Build Keycloak, load the image and roll it out
+        run: make kc
+
+      - name: Smoke test
+        run: make smoke
+
+      - name: Apply, re-plan and destroy with the released provider
+        run: |
+          make tf-apply
+          make tf ARGS="plan -detailed-exitcode"
+          make tf-destroy
+
+      - name: Diagnose
+        if: failure()
+        run: |
+          make info || true
+          make diagnose || true
+          make status || true

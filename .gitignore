@@ -1,0 +1,30 @@
+# Runtime state of the lab (kubeconfig, credentials, build contexts, clones)
+.kindcloak/
+
+# Personal configuration
+config/local.env
+config/values.local.yaml
+
+# Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+*_override.tf
+*_override.tf.json
+*.auto.tfvars
+
+# Drop-in content for the image overlay
+overlays/providers/*
+overlays/themes/*
+overlays/data/*
+!overlays/*/.gitkeep
+
+# Editors and operating systems
+.DS_Store
+.idea/*
+!.idea/icon.svg
+.vscode/
+*.swp

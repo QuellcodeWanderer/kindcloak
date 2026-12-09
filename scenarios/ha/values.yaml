@@ -1,0 +1,9 @@
+# ha scenario: three Keycloak replicas spread over the worker nodes and a
+# three-instance PostgreSQL cluster managed by CloudNativePG.
+# Keycloak nodes find each other through the shared database (jdbc-ping).
+replicas: 3
+database:
+  mode: cnpg
+  cnpg:
+    instances: 3
+    storage: 1Gi

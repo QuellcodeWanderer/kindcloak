@@ -1,0 +1,16 @@
+# tls scenario: Keycloak behind a TLS-terminating proxy, plus direct TLS with
+# optional client certificates.
+
+# Edge TLS: Traefik terminates TLS and forwards plain HTTP with X-Forwarded-*.
+proxyHeaders: xforwarded
+ingress:
+  enabled: true
+  className: traefik
+  tlsSecretName: keycloak-tls
+
+# Direct TLS: Keycloak terminates TLS itself and asks for a client certificate.
+https:
+  enabled: true
+  secretName: keycloak-tls
+  clientAuth: request
+  truststoreSecretName: keycloak-tls

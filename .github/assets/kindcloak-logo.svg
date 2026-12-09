@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="44 41 424 424" role="img" aria-label="kindcloak">
+  <title>kindcloak</title>
+  <path fill="none" stroke="#10868F" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" d="M 222 98 V 200 L 122.35 377.72 Q 102 414 143.6 414 H 368.4 Q 410 414 389.65 377.72 L 290 200 V 98 M 200 92 H 312"/>
+  <path fill="none" stroke="#10868F" stroke-width="14" stroke-linecap="round" d="M 198.53 290 Q 226 274 256 290 T 313.47 290"/>
+  <circle cx="207.09" cy="350" r="26" fill="none" stroke="#CE9A37" stroke-width="24"/>
+  <path fill="none" stroke="#CE9A37" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" d="M 233.09 350 H 330.91 M 324.91 350 V 380 M 290.91 350 V 372"/>
+</svg>

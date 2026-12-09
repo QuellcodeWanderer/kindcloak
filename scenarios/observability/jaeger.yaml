@@ -1,0 +1,75 @@
+# Jaeger all-in-one: receives traces over OTLP and serves the UI. In-memory storage.
+# __JAEGER_IMAGE__ is replaced by pre-deploy.sh.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: jaeger
+  labels:
+    app.kubernetes.io/name: jaeger
+    app.kubernetes.io/part-of: kindcloak
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: jaeger
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: jaeger
+    spec:
+      containers:
+        - name: jaeger
+          image: __JAEGER_IMAGE__
+          ports:
+            - name: otlp-grpc
+              containerPort: 4317
+            - name: otlp-http
+              containerPort: 4318
+            - name: ui
+              containerPort: 16686
+          readinessProbe:
+            httpGet:
+              path: /
+              port: ui
+            periodSeconds: 5
+---
+# In the cluster: Keycloak sends traces to jaeger.monitoring.svc:4317.
+apiVersion: v1
+kind: Service
+metadata:
+  name: jaeger
+  labels:
+    app.kubernetes.io/name: jaeger
+    app.kubernetes.io/part-of: kindcloak
+spec:
+  selector:
+    app.kubernetes.io/name: jaeger
+  ports:
+    - name: otlp-grpc
+      port: 4317
+      targetPort: otlp-grpc
+    - name: otlp-http
+      port: 4318
+      targetPort: otlp-http
+    - name: ui
+      port: 16686
+      targetPort: ui
+---
+# On the host: only the UI, at a fixed NodePort. A port without a fixed NodePort would
+# get a random one that could collide with the lab's fixed ports.
+apiVersion: v1
+kind: Service
+metadata:
+  name: jaeger-ui
+  labels:
+    app.kubernetes.io/name: jaeger
+    app.kubernetes.io/part-of: kindcloak
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: jaeger
+  ports:
+    - name: ui
+      port: 16686
+      targetPort: ui
+      nodePort: 30686

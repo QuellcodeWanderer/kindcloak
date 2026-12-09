@@ -1,0 +1,55 @@
+name: Feature or scenario request
+description: Something the lab should be able to do.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        kindcloak has a narrow goal: running unreleased Keycloak and
+        terraform-provider-keycloak code in a local Kubernetes cluster. Please read
+        [Design decisions](https://github.com/QuellcodeWanderer/kindcloak/blob/main/docs/explanation/design-decisions.md)
+        first – some omissions are deliberate.
+
+        Missing features in Keycloak or in the Terraform provider belong to their own
+        projects. If the setup you need is specific to your own work, writing your own
+        scenario may be enough – see
+        [Write your own scenario](https://github.com/QuellcodeWanderer/kindcloak/blob/main/docs/how-to/write-a-scenario.md).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to test?
+      description: The situation you cannot reproduce with the lab today. A link to an upstream issue or pull request helps.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would help?
+      description: A new scenario, a new option, a change in behaviour …
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of change
+      options:
+        - New scenario
+        - Change to an existing scenario
+        - Keycloak build / image workflow
+        - Helm chart or database
+        - Terraform / provider workflow
+        - Platform support
+        - Documentation
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Workarounds you tried
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I would like to work on this myself.

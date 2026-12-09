@@ -1,0 +1,14 @@
+# observability scenario: Prometheus scrapes Keycloak, traces go to Jaeger.
+metrics:
+  serviceMonitor:
+    enabled: true
+tracing:
+  enabled: true
+  endpoint: http://jaeger.monitoring.svc:4317
+env:
+  # Metrics the Keycloak dashboards rely on.
+  KC_EVENT_METRICS_USER_ENABLED: "true"
+  KC_HTTP_METRICS_HISTOGRAMS_ENABLED: "true"
+  KC_CACHE_METRICS_HISTOGRAMS_ENABLED: "true"
+  # Sample every request; this is a lab.
+  KC_TRACING_SAMPLER_RATIO: "1.0"

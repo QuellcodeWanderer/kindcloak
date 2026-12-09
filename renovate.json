@@ -1,0 +1,103 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Versions annotated with '# renovate:' in config/defaults.env",
+      "managerFilePatterns": [
+        "/^config/defaults\\.env$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n[A-Z_]+=(?<currentValue>\\S+)"
+      ]
+    },
+    {
+      "customType": "regex",
+      "description": "Container images in config/defaults.env",
+      "managerFilePatterns": [
+        "/^config/defaults\\.env$/"
+      ],
+      "matchStrings": [
+        "[A-Z_]+_IMAGE=(?<depName>[^:\\s]+):(?<currentValue>\\S+)"
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "The chart's appVersion follows the default Keycloak image",
+      "managerFilePatterns": [
+        "/^charts/keycloak/Chart\\.yaml$/"
+      ],
+      "matchStrings": [
+        "appVersion: \"(?<currentValue>[^\"]+)\""
+      ],
+      "depNameTemplate": "quay.io/keycloak/keycloak",
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Default images shown in the chart values and the docs (make lint checks they match config/defaults.env)",
+      "managerFilePatterns": [
+        "/^charts/keycloak/values\\.yaml$/",
+        "/^docs/(reference|explanation|tutorials)/.+\\.md$/"
+      ],
+      "matchStrings": [
+        "(?:^|[\\s`\"'(])(?<depName>quay\\.io/keycloak/keycloak|postgres|bitnamilegacy/openldap|axllent/mailpit|jaegertracing/jaeger):(?<currentValue>[A-Za-z0-9][A-Za-z0-9._-]*)"
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Pinned Helm chart and tool versions in the configuration reference",
+      "managerFilePatterns": [
+        "/^docs/reference/configuration\\.md$/"
+      ],
+      "matchStrings": [
+        "\\| `[A-Z_]+_VERSION` \\| `(?<currentValue>[^`]+)` \\| `(?<depName>[^`]+)` \\|"
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "description": "Commit of the Grafana dashboards (observability), in the defaults and the configuration reference",
+      "managerFilePatterns": [
+        "/^config/defaults\\.env$/",
+        "/^docs/reference/configuration\\.md$/"
+      ],
+      "matchStrings": [
+        "KEYCLOAK_DASHBOARDS_REF=(?<currentDigest>[0-9a-f]{40})",
+        "\\| `KEYCLOAK_DASHBOARDS_REF` \\| `(?<currentDigest>[0-9a-f]{40})` \\|"
+      ],
+      "depNameTemplate": "keycloak-grafana-dashboard",
+      "packageNameTemplate": "https://github.com/keycloak/keycloak-grafana-dashboard",
+      "currentValueTemplate": "main",
+      "datasourceTemplate": "git-refs"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Keep the Keycloak default on the newest release",
+      "matchPackageNames": [
+        "quay.io/keycloak/keycloak"
+      ],
+      "groupName": "keycloak"
+    },
+    {
+      "description": "A new PostgreSQL major version cannot start on an existing lab database; only on request",
+      "matchPackageNames": [
+        "postgres"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}

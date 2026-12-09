@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="89" viewBox="-8 -38.4 1117.35 236.8" role="img" aria-label="kindcloak">
+  <title>kindcloak</title>
+  <g transform="translate(-54.57 -78.7) scale(0.6273)"><path fill="none" stroke="#10868F" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" d="M 222 98 V 200 L 122.35 377.72 Q 102 414 143.6 414 H 368.4 Q 410 414 389.65 377.72 L 290 200 V 98 M 200 92 H 312"/>
+  <path fill="none" stroke="#10868F" stroke-width="14" stroke-linecap="round" d="M 198.53 290 Q 226 274 256 290 T 313.47 290"/>
+  <circle cx="207.09" cy="350" r="26" fill="none" stroke="#CE9A37" stroke-width="24"/>
+  <path fill="none" stroke="#CE9A37" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" d="M 233.09 350 H 330.91 M 324.91 350 V 380 M 290.91 350 V 372"/></g>
+  <g transform="translate(238.02 0)"><path fill="none" stroke="#10868F" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" d="M 10 10 V 150 M 74 60 L 10 121 M 35.6 96.6 L 76 150 M 109.78 60 V 150 M 148.78 60 V 150 M 148.78 113 V 105 A 37.8 45.0 0 0 1 224.38 105 V 150 M 261.28 105 A 45.0 45.0 0 1 0 351.28 105 A 45.0 45.0 0 1 0 261.28 105 M 351.28 10 V 150 M 463.31 71.56 A 45.0 45.0 0 1 0 463.31 138.44 M 496.61 10 V 150 M 533.52 105 A 45.0 45.0 0 1 0 623.52 105 A 45.0 45.0 0 1 0 533.52 105 M 658.34 105 A 45.0 45.0 0 1 0 748.34 105 A 45.0 45.0 0 1 0 658.34 105 M 748.34 60 V 150 M 787.34 10 V 150 M 851.34 60 L 787.34 121 M 812.94 96.6 L 853.34 150"/>
+  <circle cx="109.78" cy="12" r="12" fill="#10868F"/></g>
+</svg>

@@ -1,0 +1,174 @@
+name: End to end
+
+# The job "E2E result" sums up all others and is meant as the required status check.
+# The workflow therefore runs for every pull request; when only documentation changed,
+# the lab jobs are skipped and the result is green within seconds. (With a paths filter
+# on the trigger, a required check would never report and block such pull requests.)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Weekly, to notice when upstream releases or the runner image break the lab.
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Only a newer push to the same pull request cancels a running run. Scheduled runs,
+# manual runs and runs for main are never cancelled once they have started; one that
+# still waits gives way to a newer one.
+concurrency:
+  group: e2e-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  changes:
+    name: changed files
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      code: ${{ steps.files.outputs.code }}
+    steps:
+      - name: Does the change touch more than documentation?
+        id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ -z "$PR" ]; then
+            echo "code=true" >>"$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # The list of files, not the diff: GitHub refuses the diff of a very large
+          # pull request (more than 300 files or 20,000 lines).
+          gh api --paginate "repos/$REPO/pulls/$PR/files" --jq '.[].filename' >files.txt
+          cat files.txt
+          # Documentation: docs/, Markdown files in the top directory, README images.
+          if grep -vE '^(docs/|[^/]+\.md$|\.github/assets/)' files.txt >/dev/null; then
+            echo "code=true" >>"$GITHUB_OUTPUT"
+          else
+            echo "code=false" >>"$GITHUB_OUTPUT"
+          fi
+
+  lab:
+    name: lab (${{ matrix.name }})
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: default
+            scenarios: none
+            tf_dir: terraform/base
+          - name: ldap-mail tls
+            scenarios: ldap-mail tls
+            tf_dir: scenarios/ldap-mail/terraform
+          - name: observability
+            scenarios: observability
+            tf_dir: terraform/base
+          - name: mtls
+            scenarios: mtls
+            tf_dir: terraform/base
+          - name: ha
+            scenarios: ha
+            tf_dir: terraform/base
+    env:
+      # Read by the scripts; never interpolated into a shell command.
+      SCENARIOS: ${{ matrix.scenarios }}
+      TF_DIR: ${{ matrix.tf_dir }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_wrapper: false
+
+      - name: Doctor
+        run: make doctor
+
+      - name: Start the lab
+        run: make up
+
+      - name: Smoke test
+        run: make smoke
+
+      - name: Apply, re-plan and destroy with the released provider
+        run: |
+          make tf-apply
+          make tf ARGS="plan -detailed-exitcode"
+          make tf-destroy
+
+      - name: Diagnose
+        if: failure()
+        run: |
+          make info || true
+          make diagnose || true
+          make status || true
+
+  provider-from-source:
+    name: provider built from source
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+
+      - name: Check out the latest provider release next to the lab
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="$(gh release view --repo keycloak/terraform-provider-keycloak --json tagName -q .tagName)"
+          [ -n "$tag" ] || { echo "could not determine the latest provider release" >&2; exit 1; }
+          git clone --depth 1 --branch "$tag" https://github.com/keycloak/terraform-provider-keycloak.git ../terraform-provider-keycloak
+
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
+        with:
+          go-version-file: ../terraform-provider-keycloak/go.mod
+          cache: false
+
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_wrapper: false
+
+      - name: Start the lab
+        run: make up
+
+      - name: Build the provider and use it
+        run: |
+          make provider-build
+          make tf-apply PROVIDER=local
+          make tf ARGS="plan -detailed-exitcode" PROVIDER=local
+          make tf-destroy PROVIDER=local
+
+      - name: Diagnose
+        if: failure()
+        run: |
+          make info || true
+          make diagnose || true
+
+  result:
+    name: E2E result
+    needs: [changes, lab, provider-from-source]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fail when a job failed or was cancelled
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "job results: $RESULTS"
+          case " $RESULTS " in
+            *" failure "* | *" cancelled "*) exit 1 ;;
+          esac

@@ -1,0 +1,88 @@
+# kube-prometheus-stack, trimmed to what a Keycloak lab needs:
+# the operator, one Prometheus and Grafana. No alerting, no cluster dashboards.
+# __KEYCLOAK_DASHBOARDS_REF__ is replaced by pre-deploy.sh.
+alertmanager:
+  enabled: false
+nodeExporter:
+  enabled: false
+kubeStateMetrics:
+  enabled: false
+defaultRules:
+  create: false
+kubeApiServer:
+  enabled: false
+kubelet:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+coreDns:
+  enabled: false
+kubeEtcd:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+
+prometheus:
+  service:
+    type: NodePort
+    nodePort: 30090
+    # The Service has a second port. Without a number it would get a random NodePort,
+    # which could be one that another part of the lab asks for later.
+    reloaderWebNodePort: 30091
+  prometheusSpec:
+    # Pick up every ServiceMonitor / PodMonitor in the cluster.
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    retention: 12h
+    scrapeInterval: 15s
+    resources:
+      requests:
+        cpu: 100m
+        memory: 300Mi
+
+grafana:
+  adminUser: admin
+  adminPassword: admin
+  defaultDashboardsEnabled: false
+  service:
+    type: NodePort
+    nodePort: 30300
+  grafana.ini:
+    # Nothing leaves the machine: no usage statistics, no questions about new versions.
+    analytics:
+      reporting_enabled: false
+      check_for_updates: false
+      check_for_plugin_updates: false
+    auth.anonymous:
+      enabled: true
+      org_role: Viewer
+  dashboardProviders:
+    dashboardproviders.yaml:
+      apiVersion: 1
+      providers:
+        - name: keycloak
+          orgId: 1
+          folder: Keycloak
+          type: file
+          disableDeletion: false
+          editable: true
+          options:
+            path: /var/lib/grafana/dashboards/keycloak
+  # Dashboards maintained by the Keycloak project, at a pinned commit: Grafana downloads
+  # them when it starts, and a moving branch could break that start at any time.
+  # They name their data source ${DS_PROMETHEUS}; the list form replaces that with the
+  # uid of the Prometheus data source of this chart.
+  dashboards:
+    keycloak:
+      troubleshooting:
+        url: https://raw.githubusercontent.com/keycloak/keycloak-grafana-dashboard/__KEYCLOAK_DASHBOARDS_REF__/dashboards/keycloak-troubleshooting-dashboard.json
+        datasource:
+          - name: DS_PROMETHEUS
+            value: prometheus
+      capacity-planning:
+        url: https://raw.githubusercontent.com/keycloak/keycloak-grafana-dashboard/__KEYCLOAK_DASHBOARDS_REF__/dashboards/keycloak-capacity-planning-dashboard.json
+        datasource:
+          - name: DS_PROMETHEUS
+            value: prometheus

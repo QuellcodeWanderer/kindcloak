@@ -1,0 +1,142 @@
+{{- $name := include "keycloak.name" . -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "keycloak.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels:
+      {{- include "keycloak.selectorLabels" . | nindent 6 }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: {{ if gt (int .Values.replicas) 1 }}1{{ else }}0{{ end }}
+      maxUnavailable: {{ if gt (int .Values.replicas) 1 }}0{{ else }}1{{ end }}
+  template:
+    metadata:
+      labels:
+        {{- include "keycloak.selectorLabels" . | nindent 8 }}
+      annotations:
+        kindcloak/image-id: {{ .Values.image.id | quote }}
+        kindcloak/credentials: {{ include (print $.Template.BasePath "/credentials.yaml") . | sha256sum | trunc 16 | quote }}
+    spec:
+      {{- if and .Values.antiAffinity (gt (int .Values.replicas) 1) }}
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                topologyKey: kubernetes.io/hostname
+                labelSelector:
+                  matchLabels:
+                    {{- include "keycloak.selectorLabels" . | nindent 20 }}
+      {{- end }}
+      initContainers:
+        - name: wait-for-database
+          image: {{ .Values.image.ref | default (printf "quay.io/keycloak/keycloak:%s" .Chart.AppVersion) | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          command:
+            - bash
+            - -c
+            - |
+              until (exec 3<>/dev/tcp/{{ include "keycloak.dbHost" . }}/{{ include "keycloak.dbPort" . }}) 2>/dev/null; do
+                echo "waiting for {{ include "keycloak.dbHost" . }}:{{ include "keycloak.dbPort" . }}"
+                sleep 2
+              done
+      containers:
+        - name: keycloak
+          image: {{ .Values.image.ref | default (printf "quay.io/keycloak/keycloak:%s" .Chart.AppVersion) | quote }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args:
+            - {{ .Values.command | quote }}
+            {{- range concat .Values.extraArgs .Values.userArgs }}
+            - {{ . | quote }}
+            {{- end }}
+          env:
+            {{- /* A name is set once: extraEnv wins over env, and both over the chart's own variables. */}}
+            {{- $extraNames := list }}
+            {{- range .Values.extraEnv }}{{ $extraNames = append $extraNames .name }}{{ end }}
+            {{- $userNames := concat (keys .Values.env) $extraNames }}
+            {{- range include "keycloak.ownEnv" . | fromYamlArray }}
+            {{- if not (has .name $userNames) }}
+            - {{ toYaml . | indent 14 | trim }}
+            {{- end }}
+            {{- end }}
+            {{- range $key, $value := .Values.env }}
+            {{- if not (has $key $extraNames) }}
+            - name: {{ $key }}
+              {{- /* YAML numbers would otherwise become Go floats, e.g. 1e+07 */}}
+              value: {{ if kindIs "string" $value }}{{ $value | quote }}{{ else }}{{ $value | toJson | quote }}{{ end }}
+            {{- end }}
+            {{- end }}
+            {{- with .Values.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: https
+              containerPort: 8443
+            - name: management
+              containerPort: 9000
+            - name: jgroups
+              containerPort: 7800
+            {{- if .Values.debug.enabled }}
+            - name: debug
+              containerPort: 5005
+            {{- end }}
+          startupProbe:
+            httpGet:
+              path: /health/started
+              port: management
+            periodSeconds: 5
+            failureThreshold: {{ if and .Values.debug.enabled .Values.debug.suspend }}100000{{ else }}120{{ end }}
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: management
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: management
+            periodSeconds: 10
+            # A paused debugger must not get the pod killed.
+            failureThreshold: {{ if .Values.debug.enabled }}100000{{ else }}6{{ end }}
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          volumeMounts:
+            {{- if .Values.https.enabled }}
+            - name: tls
+              mountPath: /etc/keycloak/tls
+              readOnly: true
+            {{- if .Values.https.truststoreSecretName }}
+            - name: truststore
+              mountPath: /etc/keycloak/truststore
+              readOnly: true
+            {{- end }}
+            {{- end }}
+            {{- with .Values.extraVolumeMounts }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+      volumes:
+        {{- if .Values.https.enabled }}
+        - name: tls
+          secret:
+            secretName: {{ required "https.secretName is required when https.enabled=true" .Values.https.secretName }}
+        {{- if .Values.https.truststoreSecretName }}
+        - name: truststore
+          secret:
+            secretName: {{ .Values.https.truststoreSecretName }}
+            items:
+              - key: ca.crt
+                path: ca.crt
+        {{- end }}
+        {{- end }}
+        {{- with .Values.extraVolumes }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}

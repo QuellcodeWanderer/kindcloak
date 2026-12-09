@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Bug or missing feature in Keycloak
+    url: https://github.com/keycloak/keycloak/issues
+    about: Bugs and feature requests for Keycloak itself are tracked by the Keycloak project.
+  - name: Bug or missing feature in the Terraform provider
+    url: https://github.com/keycloak/terraform-provider-keycloak/issues
+    about: Bugs and feature requests for terraform-provider-keycloak are tracked in its own repository.
+  - name: Security problem
+    url: https://github.com/QuellcodeWanderer/kindcloak/security/advisories/new
+    about: Please report vulnerabilities privately through the Security tab of this repository. See SECURITY.md.

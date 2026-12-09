@@ -1,0 +1,28 @@
+# Traefik as the ingress controller of the tls scenario.
+# Only the HTTPS entry point is published: NodePort 30443 -> HTTPS_PORT on the host.
+deployment:
+  replicas: 1
+# Nothing leaves the machine: Traefik would ask its vendor for new versions otherwise.
+global:
+  checkNewVersion: false
+  sendAnonymousUsage: false
+ingressClass:
+  enabled: true
+  isDefaultClass: true
+providers:
+  kubernetesIngress:
+    enabled: true
+  kubernetesCRD:
+    enabled: true
+service:
+  spec:
+    type: NodePort
+ports:
+  web:
+    expose:
+      default: false
+  websecure:
+    nodePort: 30443
+ingressRoute:
+  dashboard:
+    enabled: false
