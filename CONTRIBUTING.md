@@ -96,6 +96,9 @@ source is not required: it runs when the build path changes and takes much longe
 
 - One topic per pull request.
 - Describe how you tested, and on which platform. The template asks for it.
+- Write the description without line breaks inside a paragraph or a list item. GitHub
+  shows every line break in pull requests, issues, comments and release notes; it joins
+  wrapped lines only in the Markdown files of the repository.
 - Update the documentation and `CHANGELOG.md` in the same pull request.
 - Keep the history readable; pull requests may be squashed on merge.
 - Sign off every commit – see below.
