@@ -91,7 +91,9 @@ Applied when the cluster is created. See [Ports and URLs](ports-and-urls.md).
 | `KEYCLOAK_SRC` | `../keycloak` | Keycloak source tree. Relative paths are relative to the kindcloak checkout. |
 | `KEYCLOAK_REPO_URL` | `https://github.com/keycloak/keycloak.git` | Repository `make kc-pr` fetches pull requests from. |
 | `MVN_ARGS` | *(empty)* | Extra arguments for the Maven build. |
-| `MAVEN_REPO` | `.kindcloak/maven` | Maven repository the Keycloak builds install into; `~/.m2/repository` is still read. The default is `maven/` in the state directory of the lab. Empty = Maven's default (`~/.m2/repository`). Other relative paths are relative to the kindcloak checkout. |
+| `MAVEN_REPO` | `.kindcloak/maven` | Maven repository the Keycloak builds install into; `MAVEN_REPO_FALLBACK` is still read. The default is `maven/` in the state directory of the lab. Empty = Maven's default (`~/.m2/repository`). Other relative paths are relative to the kindcloak checkout. |
+| `MAVEN_REPO_FALLBACK` | `~/.m2/repository` | Maven repository the builds take from what `MAVEN_REPO` does not hold; nothing is written there. Empty = none. Not used when `MAVEN_REPO` is empty. |
+| `MAVEN_SETTINGS` | *(empty)* | Maven settings file for the Keycloak builds. Empty = Maven's own, `~/.m2/settings.xml`. `config/maven-central-only.xml` is a file without mirrors, profiles and credentials. Relative paths are relative to the kindcloak checkout. |
 | `MODULES` | – | Module directories for `make kc-patch`. |
 | `PR` | – | Pull request number for `make kc-pr` and `make provider-pr`. |
 

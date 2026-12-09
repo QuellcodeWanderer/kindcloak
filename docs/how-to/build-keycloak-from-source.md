@@ -88,6 +88,27 @@ If your change touches only a few modules, you do not need to rebuild the whole
 distribution: `make kc-patch` puts just those modules into the running image. See
 [Iterate quickly on a Java change](iterate-on-a-keycloak-change.md).
 
+## Build without the Maven set-up of your machine
+
+Maven reads your `~/.m2/settings.xml`, and kindcloak lets it read `~/.m2/repository`
+for what the lab's own repository does not hold. If either knows Keycloak artifacts of
+the version `999.0.0-SNAPSHOT` from somewhere else – a company repository that publishes
+them, or a fork you install with `mvn install` – a build can pick those up where it has
+none of its own. Switch both off in `config/local.env`:
+
+```ini
+MAVEN_SETTINGS=config/maven-central-only.xml
+MAVEN_REPO_FALLBACK=
+```
+
+The next build downloads every dependency once into `.kindcloak/maven`. If you reach
+Maven Central only through a mirror, point `MAVEN_SETTINGS` at a settings file of your
+own that names the mirror and nothing else.
+
+One step of Keycloak's build, a check of the distribution's dependencies, starts Maven by
+itself. It follows these settings only when the paths of the settings file and of the
+repository contain no space.
+
 ## Go back to a released image
 
 ```bash
