@@ -142,7 +142,7 @@ Used only by `make lint`, when the tool itself is not installed:
 
 | Setting | Default | Image |
 |---|---|---|
-| `SHELLCHECK_VERSION` | `v0.11.0` | `koalaman/shellcheck` |
+| `SHELLCHECK_VERSION` | `v0.12.0` | `koalaman/shellcheck` |
 | `ACTIONLINT_VERSION` | `1.7.12` | `rhysd/actionlint` |
 
 ## Files in `.kindcloak/`
