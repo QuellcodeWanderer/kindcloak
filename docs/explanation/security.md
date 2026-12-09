@@ -92,7 +92,7 @@ you work in. That is hygiene, not isolation.
 
 - Third-party charts and images are pinned to versions in `config/defaults.env`, the
   Grafana dashboards of the `observability` scenario to a commit.
-  Updates arrive as reviewable pull requests. `postgres:17-alpine` is a moving tag, so
+  Updates arrive as reviewable pull requests. `postgres:19-alpine` is a moving tag, so
   its content can change without a pull request; new PostgreSQL major versions only
   come on request. Two images are named elsewhere: `PROVIDER_BUILD=docker` uses the
   `golang` image of the Go version in the provider's `go.mod`, and the bash 3.2 check

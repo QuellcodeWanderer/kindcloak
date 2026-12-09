@@ -80,7 +80,7 @@ and `-Djgroups.bind.address` with the pod IP.
 | `database.mode` | `builtin` | `builtin`: one PostgreSQL pod from this chart. `cnpg`: a CloudNativePG `Cluster`. `external`: a database you provide. |
 | `database.name` | `keycloak` | Database name. |
 | `database.username`, `database.password` | `keycloak` / `keycloak` | Credentials for `builtin` and `external`. With `cnpg` the user is `database.username`; the operator generates the password. |
-| `database.builtin.image` | `postgres:17-alpine` | *(script, from `POSTGRES_IMAGE`)* |
+| `database.builtin.image` | `postgres:19-alpine` | *(script, from `POSTGRES_IMAGE`)* |
 | `database.builtin.storage` | `1Gi` | Size of the volume. |
 | `database.cnpg.instances` | `3` | PostgreSQL instances. |
 | `database.cnpg.storage` | `1Gi` | Volume size per instance. |

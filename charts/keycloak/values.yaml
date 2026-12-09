@@ -103,7 +103,7 @@ database:
   username: keycloak
   password: keycloak
   builtin:
-    image: postgres:17-alpine
+    image: postgres:19-alpine
     storage: 1Gi
   cnpg:
     instances: 3
