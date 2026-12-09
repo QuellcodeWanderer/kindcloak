@@ -2,7 +2,7 @@
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-12-07
+## [0.1.0] - 2026-12-09
 
 First public release.
 
