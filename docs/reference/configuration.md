@@ -124,7 +124,7 @@ Renovate keeps these current, together with the defaults in this page (see
 | Setting | Default | Helm chart | Used by |
 |---|---|---|---|
 | `CERT_MANAGER_VERSION` | `v1.21.3` | `quay.io/jetstack/charts/cert-manager` | `tls`, `mtls` |
-| `TRAEFIK_CHART_VERSION` | `42.3.2` | `ghcr.io/traefik/helm/traefik` | `tls`, `mtls` |
+| `TRAEFIK_CHART_VERSION` | `42.4.3` | `ghcr.io/traefik/helm/traefik` | `tls`, `mtls` |
 | `CNPG_CHART_VERSION` | `0.29.2` | `ghcr.io/cloudnative-pg/charts/cloudnative-pg` | `ha` |
 | `KUBE_PROMETHEUS_STACK_VERSION` | `93.11.1` | `ghcr.io/prometheus-community/charts/kube-prometheus-stack` | `observability` |
 
