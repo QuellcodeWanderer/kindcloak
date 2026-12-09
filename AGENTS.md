@@ -73,6 +73,11 @@ how-to, reference or explanation page, never mix kinds. Commands you add or chan
 the documentation must have been run; walk through the tutorials before a release.
 Update `CHANGELOG.md` under `[Unreleased]` with user-visible changes.
 
+Text for GitHub itself – a pull request description, an issue, a comment, release
+notes – has no line breaks inside a paragraph or a list item: GitHub shows every one of
+them. Only the Markdown files of the repository stay wrapped; there GitHub joins the
+lines. Release notes are the `CHANGELOG.md` section of the version with its lines joined.
+
 ## Git
 
 Do not commit, push or create branches unless the user asks for it. Never commit
