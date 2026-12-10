@@ -1,0 +1,6 @@
+# actionlint knows the runners of GitHub from a list of its own, and that list is older than
+# the Ubuntu 26.04 runner. Labels named here count as known. Remove the entry once the
+# pinned actionlint (ACTIONLINT_VERSION) knows the label by itself.
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04
