@@ -132,7 +132,7 @@ Renovate keeps these current, together with the defaults in this page (see
 
 | Setting | Default | Used by |
 |---|---|---|
-| `POSTGRES_IMAGE` | `postgres:17-alpine` | built-in database |
+| `POSTGRES_IMAGE` | `postgres:19-alpine` | built-in database |
 | `OPENLDAP_IMAGE` | `bitnamilegacy/openldap:2.6` | `ldap-mail`, `provider-acceptance` |
 | `MAILPIT_IMAGE` | `axllent/mailpit:v1.34.1` | `ldap-mail`, `provider-acceptance` |
 | `JAEGER_IMAGE` | `jaegertracing/jaeger:2.23.0` | `observability` |
