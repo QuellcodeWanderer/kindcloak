@@ -41,7 +41,7 @@ Targets are idempotent: running one twice does no harm.
 
 | Target | Effect |
 |---|---|
-| `make tf-init` | Initialises `TF_DIR`. Runs automatically when the provider mode, the pinned version or the cluster has changed. Further arguments for `terraform init` go through `make tf ARGS="init …"`. |
+| `make tf-init` | Initializes `TF_DIR`. Runs automatically when the provider mode, the pinned version or the cluster has changed. Further arguments for `terraform init` go through `make tf ARGS="init …"`. |
 | `make tf-plan` | `terraform plan` in `TF_DIR`. |
 | `make tf-apply` | `terraform apply -auto-approve` in `TF_DIR`. |
 | `make tf-destroy` | `terraform destroy -auto-approve` in `TF_DIR`. |
@@ -52,7 +52,7 @@ Targets are idempotent: running one twice does no harm.
 | `make provider-testacc` | Runs `go test ./provider` in `PROVIDER_SRC` with `TF_ACC=1` against the lab. `TESTARGS`, `TESTPKG`, `TEST_PARALLEL`, `TEST_TIMEOUT`. While the lab CA and client certificate of the scenario `tls` or `mtls` are in `.kindcloak/tls/`, it also passes them. |
 | `make provider-clean` | Deletes the local provider build. |
 
-All Terraform targets honour `PROVIDER`, `PROVIDER_VERSION`, `TF_BIN`, `TF_DIR`,
+All Terraform targets honor `PROVIDER`, `PROVIDER_VERSION`, `TF_BIN`, `TF_DIR`,
 `TF_PARALLELISM` and `KINDCLOAK_URL`.
 
 ## Development of kindcloak

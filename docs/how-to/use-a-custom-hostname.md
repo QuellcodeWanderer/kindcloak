@@ -1,7 +1,7 @@
 # How to use a custom host name
 
 By default Keycloak answers on `http://localhost:8080` and derives its public URL from
-each request. Use a fixed host name when you test behaviour that depends on it: issuer
+each request. Use a fixed host name when you test behavior that depends on it: issuer
 URLs in tokens, cookies, redirects, or clients inside the cluster that must see the same
 issuer as your browser.
 

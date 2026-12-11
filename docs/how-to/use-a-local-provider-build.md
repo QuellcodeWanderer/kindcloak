@@ -52,7 +52,7 @@ owns. Your own clone is not touched.
 ## Compare with a released version
 
 Without `PROVIDER=local` the released provider is used. Pin an exact version to compare
-behaviour between releases:
+behavior between releases:
 
 ```bash
 make tf-plan PROVIDER_VERSION=5.9.0

@@ -25,7 +25,7 @@ body:
     id: proposal
     attributes:
       label: What would help?
-      description: A new scenario, a new option, a change in behaviour …
+      description: A new scenario, a new option, a change in behavior …
     validations:
       required: true
   - type: dropdown

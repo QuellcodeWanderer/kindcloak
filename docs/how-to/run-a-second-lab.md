@@ -26,7 +26,7 @@ All three are needed:
 - **State directory** – `.kindcloak/` holds the kubeconfig, the admin password, the
   remembered scenarios and image, the Terraform working files and the note which cluster
   is the lab's. Without a directory of its own the second lab would overwrite them; the
-  first lab would then no longer recognise its cluster, and `make down` of the second
+  first lab would then no longer recognize its cluster, and `make down` of the second
   would delete the kubeconfig and the Terraform files of the first.
 - **Host ports** – every cluster publishes all ten ports, including those of scenarios
   you do not use. `make up` stops when one is taken.
@@ -38,7 +38,7 @@ it.
 
 The two labs share the checkout, and with it the Terraform configurations. Terraform
 keeps its lock file, and kindcloak the version pinned with `PROVIDER_VERSION`, next to a
-configuration. Labs that use different provider versions therefore initialise Terraform
+configuration. Labs that use different provider versions therefore initialize Terraform
 again whenever you switch from one to the other; nothing is lost by that.
 
 ## In a second checkout

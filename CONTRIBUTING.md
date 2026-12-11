@@ -81,9 +81,9 @@ source is not required: it runs when the build path changes and takes much longe
 
 **Documentation**
 
-- English. The documentation follows [Diátaxis](https://diataxis.fr/): decide whether
-  your text is a tutorial, a how-to guide, reference or explanation, and put it there.
-  Do not mix kinds on one page.
+- English (US spelling). The documentation follows
+  [Diátaxis](https://diataxis.fr/): decide whether your text is a tutorial, a how-to
+  guide, reference or explanation, and put it there. Do not mix kinds on one page.
 - Every setting is listed in `docs/reference/configuration.md`, every make target in
   `docs/reference/make-targets.md`; `make lint` checks both.
 - Commands you add or change in the documentation must have been run; the tutorials
@@ -107,7 +107,7 @@ source is not required: it runs when the build path changes and takes much longe
 
 Every commit needs a `Signed-off-by` line. With it you certify the
 [Developer Certificate of Origin](https://developercertificate.org/): you wrote the
-change, or otherwise have the right to submit it under the project's licence. Use the
+change, or otherwise have the right to submit it under the project's license. Use the
 name you contribute under and an address you can be reached at; your GitHub noreply
 address is fine.
 
@@ -125,7 +125,7 @@ git commit --amend -s --no-edit
 git rebase --signoff main
 ```
 
-## Licence
+## License
 
 kindcloak is licensed under the [Apache License 2.0](LICENSE). By submitting a
 contribution you agree that it is licensed under the same terms.

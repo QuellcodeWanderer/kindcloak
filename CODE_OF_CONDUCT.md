@@ -9,7 +9,7 @@ discussions – and to anyone representing the project in public.
 
 - Be respectful and considerate. Assume good intent; ask before you assume otherwise.
 - Criticize ideas and code, not people.
-- No harassment, no discriminatory or sexualised language or imagery, no personal
+- No harassment, no discriminatory or sexualized language or imagery, no personal
   attacks, no publishing of other people's private information.
 - Accept that maintainers decide what is in scope for the project.
 
@@ -17,7 +17,7 @@ The full text of the Contributor Covenant linked above is authoritative.
 
 ## Reporting
 
-If you experience or witness unacceptable behaviour, contact the project maintainer
+If you experience or witness unacceptable behavior, contact the project maintainer
 privately at <quellcodewanderer@gmail.com>.
 
 You can also use GitHub's *Report content* function on the issue, pull request or comment

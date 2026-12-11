@@ -53,9 +53,9 @@ credentials and, by default, a single PostgreSQL pod with a persistent volume.
 Some properties matter for testing:
 
 - **Production mode, not `start-dev`.** Keycloak runs with `start` against PostgreSQL,
-  with health and metrics on the management port. Behaviour that differs between dev
+  with health and metrics on the management port. Behavior that differs between dev
   and production mode shows up here as it would for users.
-- **Not pre-optimised.** The image is started without `--optimized`. Keycloak therefore
+- **Not pre-optimized.** The image is started without `--optimized`. Keycloak therefore
   runs its build step ("augmentation") inside the pod at every start, with the
   configuration and the JARs it finds. That costs some seconds per start and buys
   flexibility: changing a build-time option, adding a provider JAR or swapping a

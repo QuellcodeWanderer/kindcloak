@@ -131,14 +131,14 @@ to delete unpublished work.
 *Cost:* a fresh machine needs two clones before `make kc` or `make provider-build` can
 run, and the default layout assumes the three checkouts side by side.
 
-## Non-optimised start
+## Non-optimized start
 
 Starting Keycloak without `--optimized` makes every pod start slower by the time of an
 augmentation run. In exchange, build-time options are just settings, provider JARs are
 just files, and `make kc-patch` can exist. For a lab, turnaround of a change matters
 more than the start-up time of a pod.
 
-*Cost:* start-up behaviour of an optimised image – what production runs – is not what
+*Cost:* start-up behavior of an optimized image – what production runs – is not what
 you measure here.
 
 ## bash and make instead of a compiled CLI

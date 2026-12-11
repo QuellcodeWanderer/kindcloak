@@ -1,7 +1,8 @@
 # kindcloak documentation
 
-The documentation is organised after [Diátaxis](https://diataxis.fr/): four kinds of
-pages for four different needs. Pick the kind that matches what you are doing right now.
+The documentation is organized according to [Diátaxis](https://diataxis.fr/): four kinds
+of pages for four different needs. Pick the kind that matches what you are doing right
+now.
 
 ## Tutorials
 
