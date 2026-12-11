@@ -134,7 +134,7 @@ Renovate keeps these current, together with the defaults in this page (see
 |---|---|---|
 | `POSTGRES_IMAGE` | `postgres:19-alpine` | built-in database |
 | `OPENLDAP_IMAGE` | `bitnamilegacy/openldap:2.6` | `ldap-mail`, `provider-acceptance` |
-| `MAILPIT_IMAGE` | `axllent/mailpit:v1.34.1` | `ldap-mail`, `provider-acceptance` |
+| `MAILPIT_IMAGE` | `axllent/mailpit:v1.35.0` | `ldap-mail`, `provider-acceptance` |
 | `JAEGER_IMAGE` | `jaegertracing/jaeger:2.23.0` | `observability` |
 | `KEYCLOAK_DASHBOARDS_REF` | `f819507c13206e9b0d2ca0b95470bac605361a43` | `observability`: commit of [keycloak/keycloak-grafana-dashboard](https://github.com/keycloak/keycloak-grafana-dashboard) the Grafana dashboards are downloaded from |
 
