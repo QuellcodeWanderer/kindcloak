@@ -127,7 +127,7 @@ Renovate keeps these current, together with the defaults in this page (see
 |---|---|---|---|
 | `CERT_MANAGER_VERSION` | `v1.21.3` | `quay.io/jetstack/charts/cert-manager` | `tls`, `mtls` |
 | `TRAEFIK_CHART_VERSION` | `43.1.0` | `ghcr.io/traefik/helm/traefik` | `tls`, `mtls` |
-| `CNPG_CHART_VERSION` | `0.29.2` | `ghcr.io/cloudnative-pg/charts/cloudnative-pg` | `ha` |
+| `CNPG_CHART_VERSION` | `0.30.0` | `ghcr.io/cloudnative-pg/charts/cloudnative-pg` | `ha` |
 | `KUBE_PROMETHEUS_STACK_VERSION` | `94.7.1` | `ghcr.io/prometheus-community/charts/kube-prometheus-stack` | `observability` |
 
 | Setting | Default | Used by |
