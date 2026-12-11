@@ -14,6 +14,13 @@
 - The Maven that Keycloak's build starts by itself to check the dependencies of the
   distribution uses the repository of the lab (`MAVEN_REPO`) as well. It used to read
   and write `~/.m2/repository`.
+- The user of the demo realm has a user name that differs from the email address
+  (`ponder`, `stibbons@example.test`), so that login by user name and login by email
+  address can be told apart. With it the test data got new names, after characters from
+  the Discworld. In `terraform/base` the user `alice` is now `ponder`, the group `staff`
+  is `faculty` and the client `demo-app` is `hex`, with the outputs `hex_client_id` and
+  `hex_client_secret`. In the scenario `ldap-mail` the LDAP users `carol` and `dave` are
+  `gytha` and `magrat` in the group `coven`, and the local user `erin` is `esme`.
 
 ## [0.1.0] - 2026-12-09
 

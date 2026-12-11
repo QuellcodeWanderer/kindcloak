@@ -79,16 +79,16 @@ resource "keycloak_ldap_group_mapper" "groups" {
 
 # The users from OpenLDAP have no email address. A local user with one makes the
 # mail path visible: "Forgot password?" on the login page sends a mail to Mailpit.
-resource "keycloak_user" "erin" {
+resource "keycloak_user" "esme" {
   realm_id       = keycloak_realm.this.id
-  username       = "erin"
-  email          = "erin@example.test"
+  username       = "esme"
+  email          = "esme@example.test"
   email_verified = true
-  first_name     = "Erin"
-  last_name      = "Example"
+  first_name     = "Esme"
+  last_name      = "Weatherwax"
 
   initial_password {
-    value     = "erin"
+    value     = "esme"
     temporary = false
   }
 }

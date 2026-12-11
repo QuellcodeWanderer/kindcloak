@@ -42,7 +42,7 @@ no headless Service. Pods prefer different nodes (`podAntiAffinity`, preferred).
 |---|---|
 | Installs | Deployment and Service `openldap`, Deployment `mailpit` with the Services `mailpit` and `mailpit-ui`, in the Keycloak namespace |
 | Host ports | Mailpit UI on `MAILPIT_PORT`, LDAP on `LDAP_PORT` |
-| Example | `scenarios/ldap-mail/terraform`: realm `ldap-mail` with SMTP settings, LDAP federation, a group mapper and the local user `erin` (password `erin`, address `erin@example.test`) |
+| Example | `scenarios/ldap-mail/terraform`: realm `ldap-mail` with SMTP settings, LDAP federation, a group mapper and the local user `esme` (password `esme`, address `esme@example.test`) |
 | Smoke test | Mailpit API answers; the directory returns the seeded user |
 
 OpenLDAP:
@@ -52,8 +52,8 @@ OpenLDAP:
 | URL inside the cluster | `ldap://openldap:389` |
 | Base DN | `dc=example,dc=org` |
 | Bind DN / password | `cn=admin,dc=example,dc=org` / `admin` |
-| Users | `uid=carol` and `uid=dave` in `ou=users`, password equal to the user name, object class `inetOrgPerson`, no email address |
-| Group | `cn=staff` in `ou=groups`, object class `groupOfNames` |
+| Users | `uid=gytha` and `uid=magrat` in `ou=users`, password equal to the user name, object class `inetOrgPerson`, no email address |
+| Group | `cn=coven` in `ou=groups`, object class `groupOfNames` |
 | Image | `OPENLDAP_IMAGE`. The default comes from an archive repository that is no longer updated; a replacement must understand the same `LDAP_*` environment variables and listen on port 1389. |
 
 Mailpit accepts any mail on `mailpit:1025` without authentication and shows it in its

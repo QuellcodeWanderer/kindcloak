@@ -17,36 +17,38 @@ resource "keycloak_realm" "this" {
 resource "keycloak_role" "viewer" {
   realm_id    = keycloak_realm.this.id
   name        = "viewer"
-  description = "Read-only access to the demo application"
+  description = "Read-only access to Hex"
 }
 
 resource "keycloak_role" "editor" {
   realm_id        = keycloak_realm.this.id
   name            = "editor"
-  description     = "Read-write access to the demo application"
+  description     = "Read-write access to Hex"
   composite_roles = [keycloak_role.viewer.id]
 }
 
-resource "keycloak_group" "staff" {
+resource "keycloak_group" "faculty" {
   realm_id = keycloak_realm.this.id
-  name     = "staff"
+  name     = "faculty"
 }
 
-resource "keycloak_group_roles" "staff" {
+resource "keycloak_group_roles" "faculty" {
   realm_id = keycloak_realm.this.id
-  group_id = keycloak_group.staff.id
+  group_id = keycloak_group.faculty.id
   role_ids = [keycloak_role.editor.id]
 }
 
 # --- users --------------------------------------------------------------------
 
-resource "keycloak_user" "alice" {
+# User name and email address differ on purpose: the realm allows login with the
+# email address, and only then can you tell which of the two a login used.
+resource "keycloak_user" "ponder" {
   realm_id       = keycloak_realm.this.id
-  username       = "alice"
-  email          = "alice@example.test"
+  username       = "ponder"
+  email          = "stibbons@example.test"
   email_verified = true
-  first_name     = "Alice"
-  last_name      = "Example"
+  first_name     = "Ponder"
+  last_name      = "Stibbons"
 
   initial_password {
     value     = var.demo_user_password
@@ -54,18 +56,18 @@ resource "keycloak_user" "alice" {
   }
 }
 
-resource "keycloak_user_groups" "alice" {
+resource "keycloak_user_groups" "ponder" {
   realm_id  = keycloak_realm.this.id
-  user_id   = keycloak_user.alice.id
-  group_ids = [keycloak_group.staff.id]
+  user_id   = keycloak_user.ponder.id
+  group_ids = [keycloak_group.faculty.id]
 }
 
 # --- an OpenID Connect client with a custom scope and mapper ------------------
 
-resource "keycloak_openid_client" "demo_app" {
+resource "keycloak_openid_client" "hex" {
   realm_id  = keycloak_realm.this.id
-  client_id = "demo-app"
-  name      = "Demo application"
+  client_id = "hex"
+  name      = "Hex"
 
   access_type                  = "CONFIDENTIAL"
   standard_flow_enabled        = true
@@ -89,9 +91,9 @@ resource "keycloak_openid_group_membership_protocol_mapper" "groups" {
   full_path       = false
 }
 
-resource "keycloak_openid_client_optional_scopes" "demo_app" {
+resource "keycloak_openid_client_optional_scopes" "hex" {
   realm_id  = keycloak_realm.this.id
-  client_id = keycloak_openid_client.demo_app.id
+  client_id = keycloak_openid_client.hex.id
   optional_scopes = [
     "address",
     "phone",

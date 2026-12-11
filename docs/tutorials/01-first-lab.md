@@ -84,8 +84,8 @@ Apply complete! Resources: 11 added, 0 changed, 0 destroyed.
 ```
 
 Go back to the admin console and click *Manage realms* at the top of the menu on the
-left. There is a new realm named **kindcloak**. Open it and look at *Users*: **alice** is
-there, and she is a member of the group **staff**.
+left. There is a new realm named **kindcloak**. Open it and look at *Users*: **ponder** is
+there, and he is a member of the group **faculty**.
 
 ## 5. Change something
 
