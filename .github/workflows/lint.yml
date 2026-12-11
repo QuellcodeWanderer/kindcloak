@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 # Only a newer push to the same pull request cancels a running run. A run for main is
-# never cancelled once it has started; one that still waits gives way to a newer one.
+# never canceled once it has started; one that still waits gives way to a newer one.
 concurrency:
   group: lint-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
@@ -40,6 +42,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Parse and exercise the scripts with bash 3.2
         run: |
           # 3.2.57 is the last release of bash 3.2 and the one macOS ships.

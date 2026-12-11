@@ -110,7 +110,7 @@ Please report security problems as described in [SECURITY.md](SECURITY.md).
 kindcloak is maintained in spare time, on a best-effort basis. A weekly run checks that
 the lab still works with the current upstream releases.
 
-## Licence and trademarks
+## License and trademarks
 
 kindcloak is licensed under the [Apache License 2.0](LICENSE).
 

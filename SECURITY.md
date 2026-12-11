@@ -33,7 +33,7 @@ repository and choose **Report a vulnerability**. Include
 - the steps to reproduce it (commands, platform, versions from `make doctor`),
 - the impact you see.
 
-You can expect an acknowledgement within a week. Fixes are released as soon as they are
+You can expect an acknowledgment within a week. Fixes are released as soon as they are
 ready; you will be credited unless you prefer otherwise.
 
 ## Supported versions

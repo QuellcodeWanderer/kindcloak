@@ -88,7 +88,7 @@ mvn_in_src() {
     *[[:space:]]*) nested="${MAVEN_ARGS:-}" ;;
   esac
   # Some generated files (e.g. the admin client's openapi.json) contain
-  # localised messages. Build in English so the source tree stays clean.
+  # localized messages. Build in English so the source tree stays clean.
   (cd "$SRC" && MAVEN_ARGS="$nested" \
     JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} -Duser.language=en -Duser.country=US" ./mvnw "$@")
 }

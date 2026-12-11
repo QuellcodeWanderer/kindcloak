@@ -29,7 +29,7 @@ that kindcloak created (it holds the file `.kindcloak-state`) – any other dire
 refused, because `make down` and `make clean` delete in it. See
 [Run a second lab next to the first](../how-to/run-a-second-lab.md).
 
-`NO_COLOR`, set to any value in the environment, turns off coloured output.
+`NO_COLOR`, set to any value in the environment, turns off colored output.
 
 Helm values that have no setting can be put into `config/values.local.yaml`; the file is
 passed to every deploy after the scenario values. See [Chart values](chart-values.md).

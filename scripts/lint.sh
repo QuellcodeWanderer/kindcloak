@@ -83,9 +83,9 @@ if have "$TF_BIN"; then
         TF_DATA_DIR="$data" KEYCLOAK_URL=http://localhost:8080 "$TF_BIN" -chdir="$dir" validate >/dev/null ||
           fail "$TF_BIN validate failed in $dir"
       elif [ "${STRICT:-0}" = 1 ]; then
-        fail "could not initialise $dir (offline?) - $TF_BIN validate did not run"
+        fail "could not initialize $dir (offline?) - $TF_BIN validate did not run"
       else
-        warn "could not initialise $dir (offline?) - validate skipped"
+        warn "could not initialize $dir (offline?) - validate skipped"
       fi
       rm -rf "$data"
       [ "$lock_existed" = 1 ] || rm -f "$dir/.terraform.lock.hcl"

@@ -66,7 +66,7 @@ kc-release: ## Go back to the released image (KEYCLOAK_IMAGE=...)
 
 ##@ Terraform and the provider
 .PHONY: tf-init tf-plan tf-apply tf-destroy tf tf-env provider-build provider-pr provider-testacc provider-clean
-tf-init: ## Initialise TF_DIR (done automatically when needed)
+tf-init: ## Initialize TF_DIR (done automatically when needed)
 	@$(S)/tf.sh init
 tf-plan: ## terraform plan in TF_DIR (PROVIDER=local uses your build)
 	@$(S)/tf.sh plan

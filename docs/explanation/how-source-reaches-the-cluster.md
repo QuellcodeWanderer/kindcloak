@@ -26,7 +26,7 @@ wrapper. Nothing is copied first, so incremental builds are as fast as Maven all
 your IDE sees the same `target/` directories. kindcloak adds two things:
 
 - It forces an English locale for the JVM, because a few files that the build
-  regenerates contain localised text and would otherwise show up as modifications in Git.
+  regenerates contain localized text and would otherwise show up as modifications in Git.
 - It installs into its own Maven repository, `.kindcloak/maven` (`MAVEN_REPO`). Every
   Keycloak build installs its modules as `999.0.0-SNAPSHOT`; in `~/.m2` they would
   replace the artifacts of the same version that other projects on your machine use,
@@ -142,7 +142,7 @@ tightens the version constraint, so that Terraform downloads exactly that releas
 ### 3. Reaching Keycloak
 
 The provider talks to `http://localhost:8080`. From its point of view the cluster is
-just a Keycloak. That is the point: provider behaviour is tested against a Keycloak
+just a Keycloak. That is the point: provider behavior is tested against a Keycloak
 that is deployed the way real installations deploy it, including – with scenarios – a proxy in
 front of it, several nodes behind it, or an LDAP server beside it.
 

@@ -68,10 +68,10 @@ directory – and other host ports, because every cluster publishes all ten. See
 
 ## Documentation
 
-English, structured after [Diátaxis](https://diataxis.fr/): put text on a tutorial,
-how-to, reference or explanation page, never mix kinds. Commands you add or change in
-the documentation must have been run; walk through the tutorials before a release.
-Update `CHANGELOG.md` under `[Unreleased]` with user-visible changes.
+English, structured according to [Diátaxis](https://diataxis.fr/): put text on a
+tutorial, how-to, reference or explanation page, never mix kinds. Commands you add or
+change in the documentation must have been run; walk through the tutorials before a
+release. Update `CHANGELOG.md` under `[Unreleased]` with user-visible changes.
 
 Text for GitHub itself – a pull request description, an issue, a comment, release
 notes – has no line breaks inside a paragraph or a list item: GitHub shows every one of

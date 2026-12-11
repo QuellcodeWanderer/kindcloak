@@ -14,7 +14,7 @@ issuer="$(curl -fsS -m 10 --cacert "$tls/ca.crt" "https://localhost:${HTTPS_PORT
 case "$issuer" in
   "https://localhost:${HTTPS_PORT}/realms/master") ;;
   https://localhost | https://localhost[:/]* | http://* | '')
-    die "unexpected issuer behind the proxy: '$issuer' (proxy headers are not honoured)"
+    die "unexpected issuer behind the proxy: '$issuer' (proxy headers are not honored)"
     ;;
   # Another host name: the chart value 'hostname' fixes the issuer, whatever the proxy sends.
   https://*/realms/master) ;;

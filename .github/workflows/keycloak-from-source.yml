@@ -29,7 +29,7 @@ permissions:
   contents: read
 
 # Only a newer push to the same pull request cancels a running run. Scheduled and manual
-# runs are never cancelled once they have started; one that still waits gives way to a
+# runs are never canceled once they have started; one that still waits gives way to a
 # newer one.
 concurrency:
   group: keycloak-from-source-${{ github.event_name }}-${{ github.ref }}
@@ -42,6 +42,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Free disk space for the Maven and pnpm downloads
         run: |

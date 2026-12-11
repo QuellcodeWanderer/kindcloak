@@ -14,7 +14,7 @@ Several things that would be unacceptable in production are deliberate here.
 | Known or weak credentials: `keycloak`/`keycloak` for the database, `admin`/`admin` for Grafana, `admin` for LDAP, and in the `provider-acceptance` scenario `keycloak`/`password` for Keycloak itself | They protect nothing of value and make the lab reproducible. |
 | The Terraform client has the `admin` role of the master realm | Terraform must be able to manage everything. |
 | Generated admin password and client secret stored in plain text in `.kindcloak/credentials.env` and printed by `make info` | Convenience; they are valid only for this lab. |
-| `hostname-strict=false`, development features, long token lifespans in some scenarios | The lab optimises for testability. |
+| `hostname-strict=false`, development features, long token lifespans in some scenarios | The lab optimizes for testability. |
 | A private certificate authority whose key lives in the cluster | It exists to issue lab certificates. |
 
 None of this configuration should be copied to another environment. The Helm chart in
@@ -57,7 +57,7 @@ afterwards, and never reuse the CA elsewhere.
 
 ## Building other people's code
 
-This is the part of the model that needs your judgement.
+This is the part of the model that needs your judgment.
 
 `make kc-pr` and `make provider-pr` fetch a pull request and build it. Building is
 executing: Maven runs plugins and scripts defined in the project, the JavaScript build

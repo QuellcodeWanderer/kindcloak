@@ -74,7 +74,7 @@ Unset such variables in your shell before `make kc-build`.
 Use JDK 17, 21 or 25. `make doctor` shows which JDK is on your `PATH`.
 
 **The Keycloak source tree is modified after a build**
-kindcloak builds with an English locale because some generated files contain localised
+kindcloak builds with an English locale because some generated files contain localized
 text. If you build Keycloak yourself with another locale, files such as
 `js/libs/keycloak-admin-client/openapi.json` change. Restore them with `git restore`.
 

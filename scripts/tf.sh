@@ -101,11 +101,11 @@ wanted="$TF_BIN|$PROVIDER|$PROVIDER_VERSION|$NAMESPACE|$KUBECONFIG|$CLUSTER_NAME
 lock_sum() {
   if [ -f "$lock" ]; then cksum <"$lock" | awk '{ print $1 }'; fi
 }
-# Initialise again when the settings changed, or when the lock file is gone (git clean,
-# by hand) or is no longer the one this lab initialised with.
-# run_init [ARGS...] - initialise with the lab's backend; ARGS are further init arguments.
+# Initialize again when the settings changed, or when the lock file is gone (git clean,
+# by hand) or is no longer the one this lab initialized with.
+# run_init [ARGS...] - initialize with the lab's backend; ARGS are further init arguments.
 run_init() {
-  info "Initialising $TF_BIN in $rel (state: Secret tfstate-default-$name)"
+  info "Initializing $TF_BIN in $rel (state: Secret tfstate-default-$name)"
   "$TF_BIN" -chdir="$DIR" init -input=false -reconfigure -upgrade \
     -backend-config="secret_suffix=$name" \
     -backend-config="namespace=$NAMESPACE" \
