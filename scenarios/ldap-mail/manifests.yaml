@@ -28,15 +28,15 @@ spec:
             - name: LDAP_ADMIN_PASSWORD
               value: admin
             - name: LDAP_USERS
-              value: carol,dave
+              value: gytha,magrat
             - name: LDAP_PASSWORDS
-              value: carol,dave
+              value: gytha,magrat
             - name: LDAP_USER_OU
               value: users
             - name: LDAP_GROUP_OU
               value: groups
             - name: LDAP_GROUP
-              value: staff
+              value: coven
             - name: LDAP_PORT_NUMBER
               value: "1389"
           ports:
@@ -49,7 +49,7 @@ spec:
               command:
                 - sh
                 - -c
-                - ldapsearch -x -H ldap://localhost:1389 -D cn=admin,dc=example,dc=org -w admin -b ou=users,dc=example,dc=org '(uid=carol)' dn | grep -q '^dn:'
+                - ldapsearch -x -H ldap://localhost:1389 -D cn=admin,dc=example,dc=org -w admin -b ou=users,dc=example,dc=org '(uid=gytha)' dn | grep -q '^dn:'
             periodSeconds: 5
             timeoutSeconds: 5
 ---

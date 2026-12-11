@@ -82,11 +82,11 @@ make tf-apply TF_DIR=scenarios/ldap-mail/terraform
 ```
 
 The example creates the realm `ldap-mail`, federated with the lab's OpenLDAP (users
-`carol` and `dave`, password equal to the user name) and sending mail to Mailpit. The
-users from OpenLDAP have no email address; the local user `erin` (password `erin`) has
-one. To see an email, open
-<http://localhost:8080/realms/ldap-mail/account>, choose *Forgot Password?*, enter
-`erin` and read the mail in Mailpit at <http://localhost:8025>.
+`gytha` and `magrat`, password equal to the user name) and sending mail to Mailpit. The
+users from OpenLDAP have no email address; the local user `esme` (password `esme`) has
+one. To see an email, open <http://localhost:8080/realms/ldap-mail/account>, choose
+*Forgot Password?*, enter `esme` and read the mail in Mailpit at
+<http://localhost:8025>.
 
 ### Keycloak behind a TLS-terminating proxy, and mutual TLS
 
