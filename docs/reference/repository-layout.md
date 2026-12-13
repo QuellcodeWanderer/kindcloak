@@ -40,8 +40,40 @@ kindcloak/
 │   └── explanation/             background and design decisions
 ├── .github/                     issue forms, pull request template, workflows;
 │                                assets/ holds the logo, the README title and the demo recordings
-└── .kindcloak/                  runtime state (ignored by Git)
+└── .kindcloak/                  runtime state, ignored by Git (see below)
 ```
+
+## `.kindcloak/`
+
+```text
+.kindcloak/
+├── .kindcloak-state             marker: kindcloak created this directory (see KINDCLOAK_STATE)
+├── kubeconfig                   the lab cluster's kubeconfig – ~/.kube/config is never touched
+├── kind-config.yaml             the kind configuration the cluster was created with
+├── cluster-id                   ID of the cluster's control-plane container: tells the lab's
+│                                cluster from another one of the same name
+├── credentials.env              generated admin password and client secret
+├── scenarios                    the active scenarios
+├── image                        the image the next deploy uses, when it differs from
+│                                KEYCLOAK_IMAGE
+├── image-src                    source tree the image was built from; make kc-patch checks it
+├── kind-load.log                output of the last image load into the cluster nodes
+├── maven/                       Maven repository of the Keycloak builds (MAVEN_REPO)
+├── build/                       build contexts for images
+├── provider/, dev.tfrc          local provider build and the Terraform CLI configuration
+│                                that selects it
+├── src/                         kindcloak's own clones for pull requests
+├── tf/                          Terraform working data (TF_DATA_DIR), one directory per
+│                                configuration
+├── tf-overrides                 where a kindcloak_override.tf was written (PROVIDER_VERSION),
+│                                so that make clean finds it outside the checkout
+├── tls/                         CA and client certificate exported by the tls scenario
+├── gocache/                     Go cache of PROVIDER_BUILD=docker
+└── broken-links.txt, image-tags.txt, stale-tags.txt
+                                 reports of the last make lint
+```
+
+`KINDCLOAK_STATE` moves this directory; see [Configuration](configuration.md).
 
 ## Conventions
 
@@ -57,6 +89,15 @@ kindcloak/
 - **Scenario hooks** are the files described in
   [Write your own scenario](../how-to/write-a-scenario.md). A scenario never needs a
   change outside its directory.
+- **YAML files** that GitHub reads are named as GitHub names them, with `.yml`: the
+  workflows and the issue forms. Every other YAML file ends in `.yaml` – also where a
+  tool accepts both, like `.github/actionlint.yaml`.
 - **Documentation** follows [Diátaxis](https://diataxis.fr/); a page belongs to exactly
   one of the four kinds. `make lint` checks relative links and that every setting and
   make target is listed in the reference.
+
+## Related
+
+- [Write your own scenario](../how-to/write-a-scenario.md)
+- [Configuration](configuration.md)
+- [Design decisions](../explanation/design-decisions.md)

@@ -137,3 +137,8 @@ tests. See [Run the provider's acceptance tests](../how-to/run-provider-acceptan
 Requires `PROVIDER_SRC`, `curl` and `jq`; `zip` and a JDK for the first start, which
 builds the two example JARs in `PROVIDER_SRC`; Go for the tests themselves; Keycloak 26.2
 or newer for the default features; and an empty database when it is switched on or off.
+
+## Related
+
+- [Enable and combine scenarios](../how-to/use-scenarios.md)
+- [Write your own scenario](../how-to/write-a-scenario.md)

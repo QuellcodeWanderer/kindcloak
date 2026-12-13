@@ -122,3 +122,9 @@ Everything inside the cluster: Kubernetes version, Keycloak, the database, the
 scenarios, addresses between pods. A problem that you can reproduce in the lab on one
 platform will reproduce on the others, which is what makes the lab useful for sharing
 reproductions in pull request discussions.
+
+## Related
+
+- [Platform support](../reference/platform-support.md)
+- [Install on macOS](../how-to/install-on-macos.md),
+  [Linux](../how-to/install-on-linux.md), [Windows](../how-to/install-on-windows.md)

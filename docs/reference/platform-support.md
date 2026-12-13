@@ -75,3 +75,9 @@ kindcloak does not restrict versions; the defaults are in
 | `kc-admin-api` client scope for the Terraform client | added automatically where it exists |
 
 Older Keycloak versions need different chart values and are not tested.
+
+## Related
+
+- [Install on macOS](../how-to/install-on-macos.md),
+  [Linux](../how-to/install-on-linux.md), [Windows](../how-to/install-on-windows.md)
+- [Platform differences](../explanation/platform-differences.md)

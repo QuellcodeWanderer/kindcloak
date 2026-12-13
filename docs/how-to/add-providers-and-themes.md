@@ -62,3 +62,8 @@ has the tab *Provider info*, which lists your provider.
   pod crashes after you have added a JAR, `make diagnose` shows the reason.
 - Scenarios can contribute overlay files as well; see
   [Write your own scenario](write-a-scenario.md).
+
+## Related
+
+- [Write your own scenario](write-a-scenario.md)
+- [Repository layout](../reference/repository-layout.md) – the `overlays/` directories.

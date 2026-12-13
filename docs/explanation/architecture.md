@@ -122,3 +122,9 @@ kind: it reproduces somebody else's test environment.
 - **No image registry.** Images are copied straight into the nodes.
 - **No file watching or live reload.** The loop is explicit: build, then deploy.
 - **No secrets management.** See [Security model](security.md).
+
+## Related
+
+- [Design decisions](design-decisions.md)
+- [How source code reaches the cluster](how-source-reaches-the-cluster.md)
+- [Ports and URLs](../reference/ports-and-urls.md)

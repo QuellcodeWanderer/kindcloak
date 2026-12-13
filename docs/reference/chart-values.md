@@ -99,7 +99,7 @@ and `-Djgroups.bind.address` with the pod IP.
 | Ingress | `<release>` | `ingress.enabled` |
 | ServiceMonitor | `<release>` | `metrics.serviceMonitor.enabled` |
 
-Each Keycloak pod has an init container that waits for the database port, a start-up
+Each Keycloak pod has an init container that waits for the database port, a startup
 probe on `/health/started` (up to ten minutes), and readiness and liveness probes on the
 management port.
 
@@ -113,3 +113,9 @@ resources:
   limits:
     memory: 3Gi
 ```
+
+## Related
+
+- [Configuration](configuration.md)
+- [Run Keycloak on an external database](../how-to/use-an-external-database.md)
+- [Write your own scenario](../how-to/write-a-scenario.md)

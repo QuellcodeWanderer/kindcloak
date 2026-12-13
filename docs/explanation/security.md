@@ -112,3 +112,9 @@ you work in. That is hygiene, not isolation.
 See [SECURITY.md](../../SECURITY.md). Weak credentials and missing hardening **inside
 the lab** are intended and not vulnerabilities; a way for the lab to affect something
 outside itself – other clusters, files outside the checkout, the network – is.
+
+## Related
+
+- [Design decisions](design-decisions.md)
+- [Ports and URLs](../reference/ports-and-urls.md)
+- [Reset and clean up](../how-to/reset-and-clean-up.md)
