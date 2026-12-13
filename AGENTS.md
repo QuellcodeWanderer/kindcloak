@@ -54,6 +54,8 @@ directory – and other host ports, because every cluster publishes all ten. See
   comment) in [make-targets.md](docs/reference/make-targets.md); `make lint` fails
   otherwise.
 - **State lives in `.kindcloak/`** and nowhere else in the repository.
+- **`.yml` only for GitHub's files** – workflows and issue forms. Every other YAML file
+  ends in `.yaml`.
 - **Use the lab's kubeconfig.** Run `kubectl`, `helm` and similar tools with
   `KUBECONFIG=.kindcloak/kubeconfig`. The default context of the user's
   `~/.kube/config` belongs to another cluster.
@@ -68,10 +70,10 @@ directory – and other host ports, because every cluster publishes all ten. See
 
 ## Documentation
 
-English, structured according to [Diátaxis](https://diataxis.fr/): put text on a
-tutorial, how-to, reference or explanation page, never mix kinds. Commands you add or
-change in the documentation must have been run; walk through the tutorials before a
-release. Update `CHANGELOG.md` under `[Unreleased]` with user-visible changes.
+English (US spelling), structured according to [Diátaxis](https://diataxis.fr/): put
+text on a tutorial, how-to, reference or explanation page, never mix kinds. Commands you
+add or change in the documentation must have been run; walk through the tutorials before
+a release. Update `CHANGELOG.md` under `[Unreleased]` with user-visible changes.
 
 Text for GitHub itself – a pull request description, an issue, a comment, release
 notes – has no line breaks inside a paragraph or a list item: GitHub shows every one of

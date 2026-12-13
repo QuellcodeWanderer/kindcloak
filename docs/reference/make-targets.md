@@ -60,3 +60,8 @@ All Terraform targets honor `PROVIDER`, `PROVIDER_VERSION`, `TF_BIN`, `TF_DIR`,
 | Target | Effect |
 |---|---|
 | `make lint` | Shell syntax, shellcheck, chart rendering for every scenario, Terraform formatting and validation, workflow linting, relative links in the documentation, and completeness of the reference pages. Tools that are not installed are skipped, and so is the Terraform validation when `terraform init` fails (no network); `STRICT=1` makes both an error. `LINT_IN_CONTAINER=1` runs shellcheck and actionlint from their pinned container images even when they are installed, as CI does; `LINT_TF_VALIDATE=0` leaves out the Terraform validation. |
+
+## Related
+
+- [Configuration](configuration.md)
+- [Scenarios](scenarios.md)

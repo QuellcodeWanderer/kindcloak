@@ -11,7 +11,7 @@ make deploy KEYCLOAK_DEBUG=1
 Keycloak restarts with the Java debug wire protocol (JDWP) listening on port 5005. The
 port is published on your machine as `localhost:5005` (`KEYCLOAK_DEBUG_PORT`).
 
-To debug the start-up itself, let the JVM wait for the debugger:
+To debug the startup itself, let the JVM wait for the debugger:
 
 ```bash
 make deploy KEYCLOAK_DEBUG=1 KEYCLOAK_DEBUG_SUSPEND=1
@@ -58,3 +58,8 @@ Without `KEYCLOAK_DEBUG=1` the port is closed again.
   [`make kc-patch`](iterate-on-a-keycloak-change.md).
 - To make debugging permanent for your lab, put `KEYCLOAK_DEBUG=1` into
   `config/local.env`.
+
+## Related
+
+- [Iterate quickly on a Java change](iterate-on-a-keycloak-change.md)
+- [Build Keycloak from source and run it](build-keycloak-from-source.md)

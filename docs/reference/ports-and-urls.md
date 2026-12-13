@@ -100,3 +100,9 @@ logs and events live; kindcloak does not need it.
 The cluster has no metrics-server: `kubectl top` fails and k9s shows CPU and memory as
 `n/a`. Keycloak's own metrics are on `http://localhost:9000/metrics`, and the scenario
 `observability` adds Prometheus and Grafana.
+
+## Related
+
+- [Configuration](configuration.md)
+- [Use a custom host name](../how-to/use-a-custom-hostname.md)
+- [Run a second lab next to the first](../how-to/run-a-second-lab.md)

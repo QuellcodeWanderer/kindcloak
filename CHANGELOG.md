@@ -46,7 +46,7 @@ First public release.
 - Image overlays for custom provider JARs, themes and data files.
 - Nothing leaves the machine: Grafana, Traefik and Mailpit run with their usage reports
   and version checks switched off.
-- Remote debugging of Keycloak with `KEYCLOAK_DEBUG=1`, including start-up with
+- Remote debugging of Keycloak with `KEYCLOAK_DEBUG=1`, including startup with
   `KEYCLOAK_DEBUG_SUSPEND=1`: the deploy then waits for the debugger without a timeout.
 - Terraform against the lab with the released provider, a pinned release or a local
   build (`PROVIDER=local`); state stored in the cluster. `make tf-env` prints the

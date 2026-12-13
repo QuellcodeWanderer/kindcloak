@@ -83,3 +83,9 @@ It ends with `ok ready`. Continue with [Your first lab](../tutorials/01-first-la
 - **Firewalls**: every port is published on `127.0.0.1` only. Nothing needs to be opened.
 - **SELinux**: with `PROVIDER_BUILD=docker` the source tree is bind-mounted into a
   container. On enforcing systems you may have to relabel it or build on the host instead.
+
+## Related
+
+- [Tutorial: your first lab](../tutorials/01-first-lab.md)
+- [Platform support](../reference/platform-support.md)
+- [Platform differences](../explanation/platform-differences.md)

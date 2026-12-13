@@ -43,7 +43,7 @@ the fallback repository, and where the lab's repository has no artifact of its o
 `999.0.0-SNAPSHOT` from there is used. A full build makes every module it needs itself,
 so this matters for `make kc-patch`, which builds single modules. `MAVEN_SETTINGS` and
 `MAVEN_REPO_FALLBACK` close that direction as well; see
-[Build without the Maven set-up of your machine](../how-to/build-keycloak-from-source.md#build-without-the-maven-set-up-of-your-machine).
+[Build without the Maven setup of your machine](../how-to/build-keycloak-from-source.md#build-without-the-maven-setup-of-your-machine).
 
 ### 2. Distribution → image
 
@@ -87,7 +87,7 @@ The distribution contains each Keycloak module as a JAR in `lib/lib/main/`.
 files of the current image.
 
 This works because of how the lab starts Keycloak. The pod runs `start` without
-`--optimized`, so Keycloak re-runs its build step at start-up and processes whatever
+`--optimized`, so Keycloak re-runs its build step at startup and processes whatever
 JARs are present. A swapped JAR is not a hack around a pre-built server; it is input to
 a build that happens anyway.
 
@@ -165,3 +165,9 @@ plugins, build scripts, Go code, tests. The implications are in the
 The two paths are independent, so they combine: a provider built from a pull request
 can be run against a Keycloak built from another pull request, in a cluster with three
 replicas behind a TLS proxy. Each of those is one variable or one scenario.
+
+## Related
+
+- [Build Keycloak from source and run it](../how-to/build-keycloak-from-source.md)
+- [Use a locally built provider](../how-to/use-a-local-provider-build.md)
+- [Architecture](architecture.md)

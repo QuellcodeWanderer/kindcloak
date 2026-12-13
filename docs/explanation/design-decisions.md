@@ -136,9 +136,9 @@ run, and the default layout assumes the three checkouts side by side.
 Starting Keycloak without `--optimized` makes every pod start slower by the time of an
 augmentation run. In exchange, build-time options are just settings, provider JARs are
 just files, and `make kc-patch` can exist. For a lab, turnaround of a change matters
-more than the start-up time of a pod.
+more than the startup time of a pod.
 
-*Cost:* start-up behavior of an optimized image – what production runs – is not what
+*Cost:* startup behavior of an optimized image – what production runs – is not what
 you measure here.
 
 ## bash and make instead of a compiled CLI
@@ -180,3 +180,8 @@ CRDs of the operators. `make down` is the full reset.
 ## Lab credentials are simple on purpose
 
 See [Security model](security.md).
+
+## Related
+
+- [Architecture](architecture.md)
+- [Security model](security.md)

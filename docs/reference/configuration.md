@@ -28,6 +28,8 @@ empty or a state directory
 that kindcloak created (it holds the file `.kindcloak-state`) – any other directory is
 refused, because `make down` and `make clean` delete in it. See
 [Run a second lab next to the first](../how-to/run-a-second-lab.md).
+What the directory holds:
+[Repository layout](repository-layout.md#kindcloak).
 
 `NO_COLOR`, set to any value in the environment, turns off colored output.
 
@@ -145,25 +147,9 @@ Used only by `make lint`, when the tool itself is not installed:
 | `SHELLCHECK_VERSION` | `v0.12.0` | `koalaman/shellcheck` |
 | `ACTIONLINT_VERSION` | `1.7.12` | `rhysd/actionlint` |
 
-## Files in `.kindcloak/`
+## Related
 
-| Path | Content |
-|---|---|
-| `.kindcloak-state` | Empty marker of a state directory that kindcloak created; see `KINDCLOAK_STATE` above. |
-| `kubeconfig` | Kubeconfig of the lab cluster. Your `~/.kube/config` is never touched. |
-| `kind-config.yaml` | The kind configuration the cluster was created with. |
-| `cluster-id` | ID of the cluster's control-plane container: what tells the lab's cluster from another one of the same name. |
-| `credentials.env` | Generated admin password and client secret. |
-| `scenarios` | Active scenarios. |
-| `image` | Image the next deploy uses, when it differs from `KEYCLOAK_IMAGE`. |
-| `image-src` | Source tree the image was built from; `make kc-patch` checks it. |
-| `kind-load.log` | Output of the last image load into the cluster nodes. |
-| `maven/` | Maven repository of the Keycloak builds (`MAVEN_REPO`). |
-| `build/` | Build contexts for images. |
-| `provider/`, `dev.tfrc` | Local provider build and the Terraform CLI configuration that selects it. |
-| `src/` | kindcloak's own clones for pull requests. |
-| `tf/` | Terraform working data (`TF_DATA_DIR`), one directory per configuration. |
-| `tf-overrides` | Where a `kindcloak_override.tf` was written (`PROVIDER_VERSION`), so that `make clean` finds it outside the checkout. |
-| `tls/` | CA and client certificate exported by the `tls` scenario. |
-| `gocache/` | Go cache of `PROVIDER_BUILD=docker`. |
-| `broken-links.txt`, `image-tags.txt`, `stale-tags.txt` | Reports of the last `make lint`. |
+- [Chart values](chart-values.md)
+- [Repository layout](repository-layout.md) – the files in `.kindcloak/`.
+- [Make targets](make-targets.md)
+- [Ports and URLs](ports-and-urls.md)

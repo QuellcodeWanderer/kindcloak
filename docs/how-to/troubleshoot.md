@@ -133,3 +133,9 @@ Before you post it, replace the admin password in the line `Admin console` of
 `.kindcloak/credentials.env` there. The other credentials it shows (Grafana, OpenLDAP,
 the scenario `provider-acceptance`) are fixed lab values and already public. Paths in the
 report contain your home directory.
+
+## Related
+
+- [Make targets](../reference/make-targets.md)
+- [Ports and URLs](../reference/ports-and-urls.md)
+- [Reset and clean up](reset-and-clean-up.md)

@@ -69,3 +69,9 @@ It ends with `ok ready`. Continue with [Your first lab](../tutorials/01-first-la
   [Platform differences](../explanation/platform-differences.md).
 - **Ports 5000 and 7000** are used by AirPlay on recent macOS versions. kindcloak does not
   use them by default; keep that in mind when you change ports.
+
+## Related
+
+- [Tutorial: your first lab](../tutorials/01-first-lab.md)
+- [Platform support](../reference/platform-support.md)
+- [Platform differences](../explanation/platform-differences.md)

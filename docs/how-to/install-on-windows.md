@@ -85,3 +85,9 @@ It ends with `ok ready` and reports the platform as `linux/amd64 (WSL2)`. Contin
   reconnects to the existing cluster.
 - **Native Windows** (PowerShell, Git Bash, without WSL) is not supported. See
   [Platform support](../reference/platform-support.md).
+
+## Related
+
+- [Tutorial: your first lab](../tutorials/01-first-lab.md)
+- [Platform support](../reference/platform-support.md)
+- [Platform differences](../explanation/platform-differences.md)
