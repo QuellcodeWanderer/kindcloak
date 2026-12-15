@@ -74,7 +74,7 @@ Applied when the cluster is created. See [Ports and URLs](ports-and-urls.md).
 |---|---|---|
 | `NAMESPACE` | `keycloak` | Namespace of Keycloak, its database and the Terraform state. |
 | `RELEASE` | `keycloak` | Helm release name; also the name of the Deployment and Service. At most 40 characters. |
-| `KEYCLOAK_IMAGE` | `quay.io/keycloak/keycloak:26.8.2` | Image to run while the lab remembers no other one. Given in the environment or on the command line, it replaces the remembered image and is remembered itself. |
+| `KEYCLOAK_IMAGE` | `quay.io/keycloak/keycloak:26.8.3` | Image to run while the lab remembers no other one. Given in the environment or on the command line, it replaces the remembered image and is remembered itself. |
 | `KEYCLOAK_COMMAND` | *(empty)* | `start` or `start-dev`. Empty leaves it to the chart and scenarios (`start`). |
 | `KEYCLOAK_FEATURES` | *(empty)* | Comma separated feature list, e.g. `preview,admin-fine-grained-authz:v2`. |
 | `KEYCLOAK_REPLICAS` | *(empty)* | Number of Keycloak pods. Empty leaves it to the chart and scenarios (1). |
