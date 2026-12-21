@@ -45,7 +45,7 @@ will use. When it is done you see a summary:
   Keycloak        http://localhost:8080
   Admin console   http://localhost:8080/admin   (admin / 3f9c…)
   Health/metrics  http://localhost:9000/health/ready  http://localhost:9000/metrics
-  Image           quay.io/keycloak/keycloak:26.8.2
+  Image           quay.io/keycloak/keycloak:26.8.4
   Scenarios       none
   kubectl         export KUBECONFIG=…/kindcloak/.kindcloak/kubeconfig
 ```
