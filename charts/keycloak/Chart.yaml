@@ -3,4 +3,4 @@ name: keycloak
 description: Keycloak for the kindcloak lab. Not meant for production use.
 type: application
 version: 0.1.0
-appVersion: "26.8.2"
+appVersion: "26.8.4"
